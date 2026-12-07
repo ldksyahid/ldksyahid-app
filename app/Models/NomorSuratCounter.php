@@ -61,41 +61,4 @@ class NomorSuratCounter extends Model
             ];
         });
     }
-
-    public static function syncManualNomor(int $tahun, int $urut, ?int $sub, Carbon $tanggal): bool
-    {
-        return DB::transaction(function () use ($tahun, $urut, $sub, $tanggal) {
-            $counter = static::lockForUpdate()->firstOrCreate(
-                ['tahun' => $tahun],
-                ['urut_terakhir' => 0, 'sub_urut_hari_ini' => 0]
-            );
-
-            if ($urut < $counter->urut_terakhir) {
-                return false;
-            }
-
-            if ($urut === $counter->urut_terakhir) {
-                $isSameDay = $counter->tanggal_urut_terakhir
-                    && $counter->tanggal_urut_terakhir->isSameDay($tanggal);
-
-                if (!$isSameDay) {
-                    return false;
-                }
-
-                if ($sub === null || $sub <= $counter->sub_urut_hari_ini) {
-                    return false;
-                }
-
-                $counter->sub_urut_hari_ini = $sub;
-            } else {
-                $counter->urut_terakhir     = $urut;
-                $counter->sub_urut_hari_ini = $sub ?? 0;
-            }
-
-            $counter->tanggal_urut_terakhir = $tanggal->toDateString();
-            $counter->save();
-
-            return true;
-        });
-    }
 }

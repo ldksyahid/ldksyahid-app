@@ -92,6 +92,17 @@
 .adm-header-icon.danger  { background-color: #fee2e2; color: #dc2626; }
 .adm-header-icon.warning { background-color: #fef3c7; color: #d97706; }
 
+.adm-alert-success {
+    background-color: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+    color: #065f46 !important;
+}
+.adm-alert-danger {
+    background-color: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    color: #991b1b !important;
+}
+
 /* ── Detail Table ────────────────────────────────────────── */
 .adm-detail-table {
     width: 100%;

@@ -59,6 +59,19 @@
                     </div>
                 </div>
             @endif
+            @if (session('error'))
+                <div class="col-12 mb-3">
+                    <div class="alert alert-danger adm-alert-danger border-0 shadow-sm rounded-4 d-flex align-items-center gap-3 py-3 px-4 mb-0">
+                        <div class="adm-header-icon danger">
+                            <i class="fas fa-exclamation-circle fs-5"></i>
+                        </div>
+                        <div>
+                            <strong class="d-block text-danger">Error!</strong>
+                            <span class="small">{{ session('error') }}</span>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
             @if ($errors->any())
                 <div class="col-12 mb-3">

@@ -26,19 +26,6 @@ class LetterNumberingService
                 return ['success' => false, 'error' => 'format'];
             }
 
-            $parsed = $this->parseManual($nomorManual);
-
-            $synced = NomorSuratCounter::syncManualNomor(
-                $parsed['tahun'],
-                $parsed['urut'],
-                $parsed['sub'],
-                now()
-            );
-
-            if (!$synced) {
-                return ['success' => false, 'error' => 'mundur'];
-            }
-
             $nomor = $nomorManual;
         } else {
             $nomor = $this->generateNomor($log, $kodeBidang);
