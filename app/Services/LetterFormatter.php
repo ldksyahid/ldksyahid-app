@@ -20,6 +20,11 @@ class LetterFormatter
         return trim($formatted);
     }
 
+    private static function formatDayName(Carbon $date): string
+    {
+        return $date->dayOfWeek === Carbon::SUNDAY ? 'Ahad' : $date->translatedFormat('l');
+    }
+
     public static function formatHariTanggal(?string $dateStr): string
     {
         if (empty($dateStr)) {
@@ -35,18 +40,18 @@ class LetterFormatter
                 $end   = Carbon::parse($matches[2])->locale('id');
 
                 if ($start->isSameDay($end)) {
-                    return $start->translatedFormat('l, d F Y');
+                    return self::formatDayName($start) . ', ' . $start->translatedFormat('d F Y');
                 }
 
                 if ($start->format('Y-m') === $end->format('Y-m')) {
-                    return $start->translatedFormat('l') . ' – ' . $end->translatedFormat('l') . ', ' . $start->format('d') . ' – ' . $end->translatedFormat('d F Y');
+                    return self::formatDayName($start) . ' – ' . self::formatDayName($end) . ', ' . $start->format('d') . ' – ' . $end->translatedFormat('d F Y');
                 }
 
                 if ($start->format('Y') === $end->format('Y')) {
-                    return $start->translatedFormat('l, d F') . ' – ' . $end->translatedFormat('l, d F Y');
+                    return self::formatDayName($start) . ', ' . $start->translatedFormat('d F') . ' – ' . self::formatDayName($end) . ', ' . $end->translatedFormat('d F Y');
                 }
 
-                return $start->translatedFormat('l, d F Y') . ' – ' . $end->translatedFormat('l, d F Y');
+                return self::formatDayName($start) . ', ' . $start->translatedFormat('d F Y') . ' – ' . self::formatDayName($end) . ', ' . $end->translatedFormat('d F Y');
             } catch (\Throwable $e) {
                 return $dateStr;
             }
@@ -54,7 +59,8 @@ class LetterFormatter
 
         // Single date (format: YYYY-MM-DD)
         try {
-            return Carbon::parse($dateStr)->locale('id')->translatedFormat('l, d F Y');
+            $date = Carbon::parse($dateStr)->locale('id');
+            return self::formatDayName($date) . ', ' . $date->translatedFormat('d F Y');
         } catch (\Throwable $e) {
             return $dateStr;
         }

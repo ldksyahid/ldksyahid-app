@@ -51,7 +51,7 @@
             <td>{{ $nomorSurat }}</td>
             <td class="date-cell">Jakarta, {{ $tanggalSurat }}</td>
         </tr>
-        <tr><td>Lampiran</td><td>:</td><td colspan="2">{{ !empty($data['berkas_lampiran']) ? '1 (satu) Berkas' : '-' }}</td></tr>
+        <tr><td>Lampiran</td><td>:</td><td colspan="2">{{ (!empty($data['berkas_lampiran']) || !empty($data['susunan_acara'])) ? '1 (satu) Berkas' : '-' }}</td></tr>
         <tr>
             <td>Hal</td>
             <td>:</td>
@@ -157,5 +157,10 @@
 
     </div>{{-- end .body-surat --}}
 </div>{{-- end .content --}}
+
+@if(!empty($data['susunan_acara']))
+    @include('pdf.kemasis.components._lampiran-susunan-acara')
+@endif
+
 </body>
 </html>
