@@ -1836,6 +1836,325 @@ body.dark-mode .bg-soft-teal {
     color: #a5b4fc !important;
 }
 
+/* ── Interactive Rundown Table Builder ───────────────────── */
+.prs-rundown-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 50rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(0, 167, 157, 0.12);
+    color: #008b84;
+    margin-left: 0.35rem;
+}
+.prs-rundown-tool-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #475569;
+    border-radius: 8px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.prs-rundown-tool-btn:hover {
+    border-color: #00a79d;
+    color: #00a79d;
+    background: #f0fdfa;
+}
+.prs-rundown-tool-btn.primary {
+    background: #00a79d;
+    border-color: #00a79d;
+    color: #ffffff;
+}
+.prs-rundown-tool-btn.primary:hover {
+    background: #008b84;
+    border-color: #008b84;
+    color: #ffffff;
+}
+.prs-rundown-guide {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.75rem;
+}
+.prs-rundown-guide-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 0.3rem;
+}
+.prs-rundown-guide-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #334155;
+}
+.prs-rundown-guide-list li + li {
+    margin-top: 0.15rem;
+}
+.prs-rundown-guide-list code,
+.prs-rundown-guide-list kbd {
+    font-size: 0.71rem;
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    background: rgba(0, 167, 157, 0.12);
+    color: #0f766e;
+}
+.prs-rundown-paste-box {
+    background: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+.prs-rundown-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+}
+.prs-rundown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    font-size: 0.84rem;
+}
+.prs-rundown-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+.prs-rundown-table tbody td {
+    padding: 0.4rem 0.45rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+.prs-rundown-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.prs-rd-input {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.38rem 0.55rem;
+    font-size: 0.83rem;
+    color: #0f172a;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.prs-rd-input:focus {
+    outline: none;
+    border-color: #00a79d;
+    box-shadow: 0 0 0 3px rgba(0, 167, 157, 0.14);
+}
+.prs-rd-header-row {
+    background: #f0fdfa;
+}
+.prs-rd-header-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+    background: #00a79d;
+    color: #ffffff;
+    white-space: nowrap;
+}
+.prs-rd-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+}
+.prs-rd-icon-btn {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.prs-rd-icon-btn:hover:not(:disabled) {
+    border-color: #00a79d;
+    color: #00a79d;
+    background: #f0fdfa;
+}
+.prs-rd-icon-btn.danger:hover:not(:disabled) {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: #fef2f2;
+}
+.prs-rd-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.prs-rundown-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+.prs-rundown-add-btn {
+    background: #00a79d;
+    border: 1.5px solid #00a79d;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.prs-rundown-add-btn:hover {
+    background: #008b84;
+    border-color: #008b84;
+}
+.prs-rundown-add-btn.secondary {
+    background: #ffffff;
+    color: #008b84;
+    border-color: #99f6e4;
+}
+.prs-rundown-add-btn.secondary:hover {
+    background: #f0fdfa;
+    border-color: #00a79d;
+}
+.prs-rundown-tip {
+    font-size: 0.73rem;
+    color: #64748b;
+}
+.prs-rundown-tip kbd {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+[data-theme="dark"] .prs-rundown-count-badge,
+html.dark-mode .prs-rundown-count-badge,
+body.dark-mode .prs-rundown-count-badge {
+    background: rgba(0, 167, 157, 0.22);
+    color: #2dd4bf;
+}
+[data-theme="dark"] .prs-rundown-tool-btn,
+html.dark-mode .prs-rundown-tool-btn,
+body.dark-mode .prs-rundown-tool-btn {
+    background: #252b3b;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+}
+[data-theme="dark"] .prs-rundown-tool-btn.primary,
+html.dark-mode .prs-rundown-tool-btn.primary,
+body.dark-mode .prs-rundown-tool-btn.primary {
+    background: #00a79d;
+    border-color: #00a79d;
+    color: #ffffff;
+}
+[data-theme="dark"] .prs-rundown-guide,
+html.dark-mode .prs-rundown-guide,
+body.dark-mode .prs-rundown-guide {
+    background: rgba(0, 167, 157, 0.1);
+    border-color: rgba(45, 212, 191, 0.25);
+}
+[data-theme="dark"] .prs-rundown-guide-title,
+html.dark-mode .prs-rundown-guide-title,
+body.dark-mode .prs-rundown-guide-title {
+    color: #2dd4bf;
+}
+[data-theme="dark"] .prs-rundown-guide-list,
+html.dark-mode .prs-rundown-guide-list,
+body.dark-mode .prs-rundown-guide-list {
+    color: #cbd5e1;
+}
+[data-theme="dark"] .prs-rundown-guide-list code,
+[data-theme="dark"] .prs-rundown-guide-list kbd,
+html.dark-mode .prs-rundown-guide-list code,
+html.dark-mode .prs-rundown-guide-list kbd,
+body.dark-mode .prs-rundown-guide-list code,
+body.dark-mode .prs-rundown-guide-list kbd {
+    background: rgba(45, 212, 191, 0.16);
+    color: #5eead4;
+}
+[data-theme="dark"] .prs-rundown-paste-box,
+html.dark-mode .prs-rundown-paste-box,
+body.dark-mode .prs-rundown-paste-box {
+    background: #161b26;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+}
+[data-theme="dark"] .prs-rundown-card,
+html.dark-mode .prs-rundown-card,
+body.dark-mode .prs-rundown-card {
+    background: #1a1f2e;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .prs-rundown-table thead th,
+[data-theme="dark"] .prs-rundown-footer,
+html.dark-mode .prs-rundown-table thead th,
+html.dark-mode .prs-rundown-footer,
+body.dark-mode .prs-rundown-table thead th,
+body.dark-mode .prs-rundown-footer {
+    background: #161b26;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+}
+[data-theme="dark"] .prs-rundown-table tbody td,
+html.dark-mode .prs-rundown-table tbody td,
+body.dark-mode .prs-rundown-table tbody td {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"] .prs-rd-input,
+html.dark-mode .prs-rd-input,
+body.dark-mode .prs-rd-input {
+    background: #252b3b;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+}
+[data-theme="dark"] .prs-rd-header-row,
+html.dark-mode .prs-rd-header-row,
+body.dark-mode .prs-rd-header-row {
+    background: rgba(0, 167, 157, 0.12);
+}
+[data-theme="dark"] .prs-rd-icon-btn,
+html.dark-mode .prs-rd-icon-btn,
+body.dark-mode .prs-rd-icon-btn {
+    background: #252b3b;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+}
+[data-theme="dark"] .prs-rundown-add-btn.secondary,
+html.dark-mode .prs-rundown-add-btn.secondary,
+body.dark-mode .prs-rundown-add-btn.secondary {
+    background: #252b3b;
+    border-color: rgba(45, 212, 191, 0.35);
+    color: #2dd4bf;
+}
+[data-theme="dark"] .prs-rundown-tip kbd,
+html.dark-mode .prs-rundown-tip kbd,
+body.dark-mode .prs-rundown-tip kbd {
+    background: #252b3b;
+    color: #e2e8f0;
+}
+
 @keyframes prsFadeUp {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }

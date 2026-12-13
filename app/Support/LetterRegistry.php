@@ -58,7 +58,7 @@ class LetterRegistry
             'icon'        => 'fa-landmark',
             'badge'       => 'Ph-e',
             'description' => 'Peminjaman fasilitas bersama kampus UIN Jakarta (Student Center, Aula, Lapangan).',
-            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'fakultas_ketua_pelaksana', 'jurusan_ketua_pelaksana', 'no_hp_ketua_pelaksana', 'jumlah_peserta', 'susunan_acara', 'opsi_sponsor', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam', 'berkas_lampiran'],
+            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'fakultas_ketua_pelaksana', 'jurusan_ketua_pelaksana', 'no_hp_ketua_pelaksana', 'jumlah_peserta', 'susunan_acara', 'opsi_sponsor', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam'],
         ],
         'peminjaman-tempat-fakultas' => [
             'label'       => 'Surat Peminjaman Tempat Fakultas (Internal)',
@@ -66,7 +66,7 @@ class LetterRegistry
             'icon'        => 'fa-school',
             'badge'       => 'Ph-e',
             'description' => 'Peminjaman ruang kuliah, teater, atau aula internal di lingkungan fakultas UIN.',
-            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam', 'berkas_lampiran'],
+            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam'],
         ],
         'peminjaman-tempat-luar-kampus' => [
             'label'       => 'Surat Peminjaman Tempat Luar Kampus',
@@ -74,7 +74,7 @@ class LetterRegistry
             'icon'        => 'fa-map-marked-alt',
             'badge'       => 'Ph-e',
             'description' => 'Permohonan izin peminjaman tempat atau lokasi kegiatan di luar kampus.',
-            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam', 'berkas_lampiran'],
+            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'ditujukan_kepada', 'hari_tanggal', 'waktu', 'tempat_dipinjam'],
         ],
         'permohonan-bantuan-dana' => [
             'label'       => 'Surat Permohonan Bantuan Dana',
@@ -90,7 +90,7 @@ class LetterRegistry
             'icon'        => 'fa-bus',
             'badge'       => 'Ph-e',
             'description' => 'Permohonan izin kegiatan di luar kampus kepada Wakil Rektor Bidang Kemahasiswaan.',
-            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'hari_tanggal', 'waktu', 'tempat', 'alamat_tempat', 'berkas_lampiran'],
+            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'hari_tanggal', 'waktu', 'tempat', 'alamat_tempat'],
         ],
         'surat-rekomendasi' => [
             'label'       => 'Surat Rekomendasi',
@@ -194,7 +194,7 @@ class LetterRegistry
             'icon'        => 'fa-moon',
             'badge'       => 'Ph-i',
             'description' => 'Permohonan izin berkegiatan malam bagi panitia & peserta kepada Wakil Rektor Kemahasiswaan.',
-            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'fakultas_ketua_pelaksana', 'jurusan_ketua_pelaksana', 'hari_tanggal', 'waktu', 'tempat', 'jumlah_peserta', 'no_hp_ketua_pelaksana', 'susunan_acara', 'opsi_sponsor', 'berkas_lampiran'],
+            'fields'      => ['kode_bidang', 'nama_acara', 'tema_acara', 'nama_ketua_pelaksana', 'nim_ketua_pelaksana', 'fakultas_ketua_pelaksana', 'jurusan_ketua_pelaksana', 'hari_tanggal', 'waktu', 'tempat', 'jumlah_peserta', 'no_hp_ketua_pelaksana', 'susunan_acara', 'opsi_sponsor'],
         ],
         'permohonan-tte-proposal' => [
             'label'       => 'Surat Permohonan TTE Proposal',
@@ -253,7 +253,10 @@ class LetterRegistry
             if ($field === 'kode_bidang') {
                 $rules[$field] = 'required|string|max:20';
             } elseif ($field === 'berkas_lampiran') {
-                $rules[$field] = 'nullable';
+                $rules[$field] = $type === 'permohonan-tte-proposal'
+                    ? 'required_without:old_berkas_lampiran|nullable|file|mimes:pdf,doc,docx,zip|max:20480'
+                    : 'nullable|file|mimes:pdf,doc,docx,zip|max:20480';
+                $rules['old_berkas_lampiran'] = 'nullable|string';
             } elseif ($field === 'nim_ketua_pelaksana') {
                 $rules[$field] = 'required|string|max:30|regex:/^[0-9]+$/';
             } elseif (in_array($field, ['jenis_undangan', 'jenis_peminjaman'])) {
@@ -274,9 +277,50 @@ class LetterRegistry
             $rules['no_hp_ketua_pelaksana'] = 'required|string|max:30';
             $rules['susunan_acara'] = [
                 'required',
-                'string',
-                'max:10000',
                 function ($attribute, $value, $fail) {
+                    if (is_array($value)) {
+                        $activityCount = 0;
+
+                        foreach ($value as $row) {
+                            if (!is_array($row)) {
+                                $fail('Format baris susunan acara tidak valid.');
+                                return;
+                            }
+
+                            $isHeader = !empty($row['is_header']);
+                            $waktu    = trim((string) ($row['waktu'] ?? ''));
+                            $kegiatan = trim((string) ($row['kegiatan'] ?? ''));
+                            $pengisi  = trim((string) ($row['pengisi'] ?? ''));
+
+                            if ($isHeader) {
+                                if ($kegiatan === '') {
+                                    $fail('Judul sesi/hari pada susunan acara tidak boleh kosong.');
+                                    return;
+                                }
+                                continue;
+                            }
+
+                            if ($waktu === '' || $kegiatan === '' || $pengisi === '') {
+                                $fail('Setiap baris susunan acara wajib mengisi waktu, kegiatan, dan pengisi.');
+                                return;
+                            }
+
+                            $activityCount++;
+                        }
+
+                        if ($activityCount === 0) {
+                            $fail('Minimal harus ada 1 baris kegiatan dalam susunan acara.');
+                        }
+
+                        return;
+                    }
+
+                    if (!is_string($value) || mb_strlen($value) > 10000) {
+                        $fail('Format susunan acara tidak valid atau terlalu panjang.');
+                        return;
+                    }
+
+                    $lineCount = 0;
                     foreach (preg_split('/\r\n|\r|\n/', $value) as $line) {
                         if (trim($line) === '') {
                             continue;
@@ -287,6 +331,12 @@ class LetterRegistry
                             $fail('Setiap baris susunan acara harus berisi waktu | kegiatan | pengisi.');
                             return;
                         }
+
+                        $lineCount++;
+                    }
+
+                    if ($lineCount === 0) {
+                        $fail('Susunan acara wajib diisi minimal 1 baris.');
                     }
                 },
             ];

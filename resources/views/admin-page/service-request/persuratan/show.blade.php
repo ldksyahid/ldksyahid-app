@@ -219,6 +219,7 @@
                                         'fakultas_ketua_pelaksana' => 'Chief Committee Faculty',
                                         'jurusan_ketua_pelaksana'  => 'Chief Committee Major',
                                         'opsi_sponsor'         => 'Sponsorship Status',
+                                        'susunan_acara'        => 'Susunan Acara (Rundown)',
                                         'berkas_lampiran'      => 'Berkas Lampiran / Proposal',
                                     ];
                                 @endphp
@@ -246,6 +247,49 @@
                                                             @endif
                                                         @elseif ($key === 'daftar_alat' || $key === 'pertimbangan' || $key === 'bentuk_kerjasama' || $key === 'keperluan')
                                                             <div class="adm-action-box font-monospace small" style="white-space: pre-wrap;">{{ $value }}</div>
+                                                        @elseif ($key === 'susunan_acara')
+                                                            @php
+                                                                $rundownRows = $value;
+                                                                if (is_string($rundownRows)) {
+                                                                    $rundownRows = collect(preg_split('/\r\n|\r|\n/', $rundownRows))
+                                                                        ->map(function ($line) {
+                                                                            $parts = array_map('trim', explode('|', $line));
+                                                                            return ['waktu' => $parts[0] ?? '', 'kegiatan' => $parts[1] ?? '', 'pengisi' => $parts[2] ?? ''];
+                                                                        })
+                                                                        ->filter(fn ($item) => $item['waktu'] !== '' || $item['kegiatan'] !== '' || $item['pengisi'] !== '')
+                                                                        ->values()->all();
+                                                                }
+                                                            @endphp
+                                                            @if (is_array($rundownRows) && count($rundownRows))
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-sm table-bordered mb-0 small bg-white">
+                                                                        <thead class="table-light">
+                                                                            <tr>
+                                                                                <th style="width: 130px;">Waktu</th>
+                                                                                <th>Kegiatan</th>
+                                                                                <th style="width: 150px;">Pengisi</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            @foreach ($rundownRows as $row)
+                                                                                @if (!empty($row['is_header']))
+                                                                                    <tr class="table-secondary fw-bold">
+                                                                                        <td colspan="3">{{ $row['kegiatan'] ?? '' }}</td>
+                                                                                    </tr>
+                                                                                @else
+                                                                                    <tr>
+                                                                                        <td class="text-nowrap">{{ $row['waktu'] ?? '-' }}</td>
+                                                                                        <td>{{ $row['kegiatan'] ?? '-' }}</td>
+                                                                                        <td>{{ $row['pengisi'] ?? '-' }}</td>
+                                                                                    </tr>
+                                                                                @endif
+                                                                            @endforeach
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            @else
+                                                                <span class="text-muted small fst-italic">-</span>
+                                                            @endif
                                                         @elseif ($key === 'hari_tanggal')
                                                             <span class="adm-badge adm-badge-neutral" style="font-size:0.8rem;">
                                                                 <i class="fas fa-calendar-alt me-1 text-custom"></i> {{ $value }}

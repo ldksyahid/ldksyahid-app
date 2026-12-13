@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://npmcdn.com/flatpickr/dist/l10n/id.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
 
 <script>
 (function () {
@@ -17,6 +17,7 @@
             { name: 'hari_tanggal', label: 'Tanggal Pelaksanaan',         icon: 'fa-calendar', type: 'date' },
             { name: 'waktu',        label: 'Waktu Pelaksanaan',           icon: 'fa-clock',    type: 'time-range' },
             { name: 'tempat',       label: 'Tempat Pelaksanaan',          icon: 'fa-map-marker-alt', placeholder: 'Contoh: Aula Madya UIN Jakarta' },
+            { name: 'berkas_lampiran', label: 'Berkas Lampiran Tambahan', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah berkas lampiran tambahan jika ada (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'peminjaman-alat': [
             { name: 'kode_bidang',      label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -40,13 +41,12 @@
             { name: 'jurusan_ketua_pelaksana', label: 'Program Studi Ketua Pelaksana', icon: 'fa-graduation-cap', placeholder: 'Contoh: Teknik Informatika' },
             { name: 'no_hp_ketua_pelaksana', label: 'No. HP / WA Ketua Pelaksana', icon: 'fa-phone', placeholder: 'Contoh: 081234567890' },
             { name: 'jumlah_peserta', label: 'Jumlah Peserta', icon: 'fa-users', placeholder: 'Contoh: 100 orang' },
-            { name: 'susunan_acara', label: 'Susunan Acara (satu acara per baris)', icon: 'fa-list-ol', type: 'textarea', placeholder: '08.00-08.30 | Registrasi | Panitia\n08.30-09.00 | Pembukaan | MC' },
+            { name: 'susunan_acara', label: 'Susunan Acara (Rundown)', icon: 'fa-list-ol', type: 'rundown-table' },
             { name: 'opsi_sponsor', label: 'Status Sponsor', icon: 'fa-handshake', type: 'select', options: [{value:'bebas',label:'Tidak ada sponsor'}, {value:'pemberitahuan',label:'Ada sponsor (surat pemberitahuan)'}] },
             { name: 'ditujukan_kepada',     label: 'Ditujukan Kepada',       icon: 'fa-envelope', placeholder: 'Contoh: Kepala Bagian Umum UIN Jakarta' },
             { name: 'hari_tanggal',         label: 'Tanggal Peminjaman',     icon: 'fa-calendar', type: 'date' },
             { name: 'waktu',                label: 'Waktu Peminjaman',       icon: 'fa-clock',    type: 'time-range' },
             { name: 'tempat_dipinjam',      label: 'Tempat yang Dipinjam',   icon: 'fa-building', placeholder: 'Contoh: Aula Student Center Lt. 3 / Lapangan SC' },
-            { name: 'berkas_lampiran',      label: 'Berkas Lampiran / Proposal Acara', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah berkas proposal atau lampiran pendukung acara (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'peminjaman-tempat-fakultas': [
             { name: 'kode_bidang',          label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -58,7 +58,6 @@
             { name: 'hari_tanggal',         label: 'Tanggal Peminjaman',     icon: 'fa-calendar', type: 'date' },
             { name: 'waktu',                label: 'Waktu Peminjaman',       icon: 'fa-clock',    type: 'time-range' },
             { name: 'tempat_dipinjam',      label: 'Tempat yang Dipinjam',   icon: 'fa-building', placeholder: 'Contoh: Teater FST Lt. 2' },
-            { name: 'berkas_lampiran',      label: 'Berkas Lampiran / Proposal Acara', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah berkas proposal atau lampiran pendukung acara (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'peminjaman-tempat-luar-kampus': [
             { name: 'kode_bidang',          label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -70,7 +69,6 @@
             { name: 'hari_tanggal',         label: 'Tanggal Peminjaman',     icon: 'fa-calendar', type: 'date' },
             { name: 'waktu',                label: 'Waktu Peminjaman',       icon: 'fa-clock',    type: 'time-range' },
             { name: 'tempat_dipinjam',      label: 'Tempat yang Dipinjam',   icon: 'fa-map-marker-alt', placeholder: 'Contoh: Villa & Lapangan Utama' },
-            { name: 'berkas_lampiran',      label: 'Berkas Lampiran / Proposal Acara', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah berkas proposal atau lampiran pendukung acara (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'permohonan-bantuan-dana': [
             { name: 'kode_bidang',      label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -87,7 +85,6 @@
             { name: 'waktu',         label: 'Waktu Pelaksanaan',    icon: 'fa-clock',           type: 'time-range' },
             { name: 'tempat',        label: 'Tempat/Lokasi Acara',  icon: 'fa-map-marker-alt',  placeholder: 'Contoh: Villa Bukit Cisarua' },
             { name: 'alamat_tempat', label: 'Alamat Lengkap',       icon: 'fa-directions',      placeholder: 'Contoh: Jl. Raya Puncak KM 84, Cisarua, Bogor, Jawa Barat' },
-            { name: 'berkas_lampiran', label: 'Berkas Lampiran / Proposal Acara', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah berkas proposal kegiatan atau susunan acara (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'surat-rekomendasi': [
             { name: 'kode_bidang',          label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -214,9 +211,8 @@
             { name: 'tempat',               label: 'Tempat / Lokasi Kegiatan',    icon: 'fa-map-marker-alt', placeholder: 'Contoh: Masjid Al-Jami\'ah UIN Jakarta' },
             { name: 'jumlah_peserta',       label: 'Jumlah Peserta & Panitia',    icon: 'fa-users',   placeholder: 'Contoh: 200 orang' },
             { name: 'no_hp_ketua_pelaksana',label: 'No. HP / WA Ketua Pelaksana', icon: 'fa-phone',   placeholder: 'Contoh: 081234567890' },
-            { name: 'susunan_acara',         label: 'Susunan Acara (satu acara per baris)', icon: 'fa-list-ol', type: 'textarea', placeholder: '08.00-08.30 | Registrasi | Panitia\n08.30-09.00 | Pembukaan | MC' },
+            { name: 'susunan_acara',         label: 'Susunan Acara (Rundown)', icon: 'fa-list-ol', type: 'rundown-table' },
             { name: 'opsi_sponsor',          label: 'Status Sponsor', icon: 'fa-handshake', type: 'select', options: [{value:'bebas',label:'Tidak ada sponsor'}, {value:'pemberitahuan',label:'Ada sponsor (surat pemberitahuan)'}] },
-            { name: 'berkas_lampiran',       label: 'Berkas Lampiran / Proposal Kegiatan', icon: 'fa-paperclip', type: 'file', accept: '.pdf,.doc,.docx,.zip', help: 'Unggah proposal kegiatan atau berkas pendukung izin malam (Format: PDF, Word, atau ZIP. Maks. 20 MB).' },
         ],
         'permohonan-tte-proposal': [
             { name: 'kode_bidang',  label: 'Asal Bidang / LDKSF Pengaju', icon: 'fa-sitemap', type: 'dept-picker' },
@@ -318,6 +314,66 @@
                     '<textarea name="' + f.name + '" id="field_' + f.name + '" class="prs-form-textarea" placeholder="' + escapeAttr(f.placeholder || '') + '" rows="3" required>' + escapeAttr(val) + '</textarea>' +
                     '</div>';
                 group.innerHTML = labelHtml + textareaHtml;
+            }
+            // 3.5 INTERACTIVE RUNDOWN TABLE BUILDER
+            else if (f.type === 'rundown-table') {
+                var labelHtml = '<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">' +
+                    '<label class="prs-form-label mb-0">' + iconHtml + ' ' + f.label + ' <span class="text-danger">*</span> <span class="prs-rundown-count-badge" id="prsRundownCount">1 baris</span></label>' +
+                    '<div class="d-flex align-items-center gap-1">' +
+                        '<button type="button" class="prs-rundown-tool-btn" id="btnToggleRundownPaste" title="Tempel rundown langsung dari Excel / Google Sheets / teks">' +
+                            '<i class="fas fa-paste me-1"></i> Tempel dari Excel / Teks' +
+                        '</button>' +
+                        '<button type="button" class="prs-rundown-tool-btn" id="btnFillRundownSample" title="Isi contoh baris rundown">' +
+                            '<i class="fas fa-magic me-1"></i> Contoh' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
+
+                var guideHtml = '<div class="prs-rundown-guide">' +
+                    '<div class="prs-rundown-guide-title"><i class="fas fa-info-circle me-1"></i> Tata Cara Pengisian Lampiran Tabel Rundown</div>' +
+                    '<ul class="prs-rundown-guide-list">' +
+                        '<li><strong>Otomatis jadi Lampiran PDF:</strong> Isi tabel ini langsung tercetak sebagai <em>Halaman Lampiran 1 (Susunan Acara)</em> di surat resmi, jadi tidak perlu unggah file rundown terpisah.</li>' +
+                        '<li><strong>Isi per kolom:</strong> Masukkan <em>Waktu</em> (contoh: <code>08.00-08.30</code>), <em>Kegiatan</em>, dan <em>Pengisi / PJ</em> langsung di tabel.</li>' +
+                        '<li><strong>Tambah cepat:</strong> Klik <strong>+ Tambah Baris</strong> atau tekan <kbd>Enter</kbd> di kolom <em>Pengisi / PJ</em> — jam mulai baris baru otomatis mengikuti jam selesai sebelumnya.</li>' +
+                        '<li><strong>Pemisah sesi / hari:</strong> Klik <strong>+ Tambah Sesi / Hari</strong> jika acara terbagi beberapa sesi atau hari (contoh: <code>Hari Pertama — Sabtu, 12 Des 2026</code>).</li>' +
+                        '<li><strong>Impor massal:</strong> Punya rundown di Excel/Google Sheets? Blok 3 kolom (<em>Waktu, Kegiatan, Pengisi</em>), copy, lalu klik <strong>Tempel dari Excel / Teks</strong>.</li>' +
+                    '</ul>' +
+                '</div>';
+
+                var pasteBoxHtml = '<div class="prs-rundown-paste-box d-none" id="prsRundownPasteBox">' +
+                    '<div class="small fw-semibold mb-1"><i class="fas fa-table me-1 text-primary"></i> Tempel Rundown dari Excel, Google Sheets, atau Teks</div>' +
+                    '<textarea id="prsRundownPasteInput" class="prs-form-textarea mb-2" rows="4" style="padding-left:0.9rem!important; min-height:92px;" placeholder="Copy-paste langsung 3 kolom dari Excel/Sheets (Waktu, Kegiatan, Pengisi), atau format:\n08.00-08.30 | Registrasi | Panitia\n08.30-09.00 | Pembukaan | MC\nBaris tanpa pemisah akan dijadikan Header Sesi/Hari"></textarea>' +
+                    '<div class="d-flex justify-content-end gap-2">' +
+                        '<button type="button" class="prs-rundown-tool-btn" id="btnCancelRundownPaste">Tutup</button>' +
+                        '<button type="button" class="prs-rundown-tool-btn primary" id="btnApplyRundownPaste"><i class="fas fa-check me-1"></i> Terapkan ke Tabel</button>' +
+                    '</div>' +
+                '</div>';
+
+                var tableHtml = '<div class="prs-rundown-card" id="prsRundownCard">' +
+                    '<div class="table-responsive">' +
+                        '<table class="prs-rundown-table">' +
+                            '<thead>' +
+                                '<tr>' +
+                                    '<th style="width:36px;" class="text-center">#</th>' +
+                                    '<th style="width:145px;">Waktu</th>' +
+                                    '<th>Kegiatan</th>' +
+                                    '<th style="width:170px;">Pengisi / PJ</th>' +
+                                    '<th style="width:86px;" class="text-center">Aksi</th>' +
+                                '</tr>' +
+                            '</thead>' +
+                            '<tbody id="prsRundownTbody"></tbody>' +
+                        '</table>' +
+                    '</div>' +
+                    '<div class="prs-rundown-footer">' +
+                        '<div class="d-flex flex-wrap gap-2">' +
+                            '<button type="button" class="prs-rundown-add-btn" id="btnAddRundownRow"><i class="fas fa-plus me-1"></i> Tambah Baris</button>' +
+                            '<button type="button" class="prs-rundown-add-btn secondary" id="btnAddRundownHeader"><i class="fas fa-heading me-1"></i> Tambah Sesi / Hari</button>' +
+                        '</div>' +
+                        '<span class="prs-rundown-tip"><i class="fas fa-keyboard me-1"></i> Tekan <kbd>Enter</kbd> di kolom Pengisi untuk tambah baris cepat</span>' +
+                    '</div>' +
+                '</div>';
+
+                group.innerHTML = labelHtml + guideHtml + pasteBoxHtml + tableHtml;
             }
             // 4. DATEPICKER FIELD
             else if (f.type === 'date') {
@@ -428,6 +484,9 @@
         // ── Initialize Interactive Time Pickers ──
         initTimePickers();
 
+        // ── Initialize Interactive Rundown Table Builder ──
+        initRundownTables(oldData['susunan_acara'] || null);
+
         // ── Re-bind Department Picker Event Handlers ──
         initDepartmentPicker();
 
@@ -444,10 +503,25 @@
 
         if (!pickerInput || !hiddenDateInput || typeof flatpickr === 'undefined') return;
 
-        if (flatpickr.l10ns && flatpickr.l10ns.id && flatpickr.l10ns.id.weekdays) {
-            flatpickr.l10ns.id.weekdays.longhand[0] = 'Ahad';
-            flatpickr.l10ns.id.weekdays.shorthand[0] = 'Ahd';
+        var idLocale = (flatpickr.l10ns && flatpickr.l10ns.id) ? flatpickr.l10ns.id : {
+            weekdays: {
+                shorthand: ['Ahd', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+                longhand: ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
+            },
+            months: {
+                shorthand: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                longhand: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+            },
+            firstDayOfWeek: 1,
+            ordinal: function () { return ''; },
+            time_24hr: true,
+            rangeSeparator: ' s.d. '
+        };
+        if (idLocale.weekdays) {
+            idLocale.weekdays.longhand[0] = 'Ahad';
+            idLocale.weekdays.shorthand[0] = 'Ahd';
         }
+        flatpickr.l10ns.id = idLocale;
 
         var currentMode = (hiddenDateInput.value.indexOf('to') !== -1 || hiddenDateInput.value.indexOf('s.d.') !== -1) ? 'range' : 'single';
         var fpInstance = null;
@@ -464,7 +538,7 @@
                 dateFormat: 'Y-m-d',
                 altInput: true,
                 altFormat: mode === 'single' ? 'l, j F Y' : 'j F Y',
-                locale: 'id',
+                locale: idLocale,
                 minDate: 'today',
                 defaultDate: initialDate,
                 onChange: function (selectedDates, dateStr, instance) {
@@ -587,6 +661,318 @@
         }
 
         updateCompiledTime();
+    }
+
+    // Function to setup interactive rundown table builder
+    function initRundownTables(initialValue) {
+        var tbody = document.getElementById('prsRundownTbody');
+        if (!tbody) return;
+
+        var countBadge    = document.getElementById('prsRundownCount');
+        var btnAddRow     = document.getElementById('btnAddRundownRow');
+        var btnAddHeader  = document.getElementById('btnAddRundownHeader');
+        var btnTogglePaste = document.getElementById('btnToggleRundownPaste');
+        var pasteBox      = document.getElementById('prsRundownPasteBox');
+        var pasteInput    = document.getElementById('prsRundownPasteInput');
+        var btnApplyPaste = document.getElementById('btnApplyRundownPaste');
+        var btnCancelPaste = document.getElementById('btnCancelRundownPaste');
+        var btnFillSample = document.getElementById('btnFillRundownSample');
+
+        function parseRundownInput(raw) {
+            if (!raw) return [];
+
+            if (Array.isArray(raw)) {
+                return raw.map(function (item) {
+                    if (!item || typeof item !== 'object') return null;
+                    if (item.is_header) {
+                        return { is_header: true, kegiatan: String(item.kegiatan || '') };
+                    }
+                    return {
+                        is_header: false,
+                        waktu: String(item.waktu || ''),
+                        kegiatan: String(item.kegiatan || ''),
+                        pengisi: String(item.pengisi || '')
+                    };
+                }).filter(Boolean);
+            }
+
+            if (typeof raw === 'string') {
+                return raw.split(/\r\n|\r|\n/).map(function (line) {
+                    var trimmed = line.trim();
+                    if (!trimmed) return null;
+
+                    var parts;
+                    if (trimmed.indexOf('\t') !== -1) {
+                        parts = trimmed.split('\t').map(function (p) { return p.trim(); });
+                    } else if (trimmed.indexOf('|') !== -1) {
+                        parts = trimmed.split('|').map(function (p) { return p.trim(); });
+                    } else if (trimmed.indexOf(';') !== -1) {
+                        parts = trimmed.split(';').map(function (p) { return p.trim(); });
+                    } else {
+                        return { is_header: true, kegiatan: trimmed };
+                    }
+
+                    if (parts.length >= 3) {
+                        return {
+                            is_header: false,
+                            waktu: parts[0] || '',
+                            kegiatan: parts[1] || '',
+                            pengisi: parts.slice(2).join(' ').trim() || '-'
+                        };
+                    }
+
+                    return {
+                        is_header: false,
+                        waktu: parts[0] || '',
+                        kegiatan: parts[1] || '',
+                        pengisi: '-'
+                    };
+                }).filter(Boolean);
+            }
+
+            return [];
+        }
+
+        function suggestNextTime() {
+            var rows = tbody.querySelectorAll('tr[data-row-type="activity"]');
+            if (!rows.length) return '';
+            var lastWaktuInput = rows[rows.length - 1].querySelector('.prs-rd-waktu');
+            if (!lastWaktuInput) return '';
+            var val = lastWaktuInput.value.trim();
+            var match = val.match(/(?:-|s\.d\.|–|—)\s*(\d{1,2}[.:]\d{2})\s*$/i);
+            return match ? (match[1] + '-') : '';
+        }
+
+        function reindexRows() {
+            var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+            var activityCount = 0;
+
+            rows.forEach(function (tr, idx) {
+                var isHeader = tr.getAttribute('data-row-type') === 'header';
+                var numCell = tr.querySelector('.prs-rd-num');
+
+                if (isHeader) {
+                    if (numCell) numCell.innerHTML = '<i class="fas fa-bookmark text-primary" style="font-size:0.7rem;"></i>';
+                    var hiddenFlag = tr.querySelector('.prs-rd-is-header');
+                    var titleInput = tr.querySelector('.prs-rd-kegiatan');
+                    if (hiddenFlag) hiddenFlag.name = 'susunan_acara[' + idx + '][is_header]';
+                    if (titleInput) titleInput.name = 'susunan_acara[' + idx + '][kegiatan]';
+                } else {
+                    activityCount++;
+                    if (numCell) numCell.textContent = activityCount;
+                    var wInput = tr.querySelector('.prs-rd-waktu');
+                    var kInput = tr.querySelector('.prs-rd-kegiatan');
+                    var pInput = tr.querySelector('.prs-rd-pengisi');
+                    if (wInput) wInput.name = 'susunan_acara[' + idx + '][waktu]';
+                    if (kInput) kInput.name = 'susunan_acara[' + idx + '][kegiatan]';
+                    if (pInput) pInput.name = 'susunan_acara[' + idx + '][pengisi]';
+                }
+
+                var btnUp = tr.querySelector('.prs-rd-up');
+                var btnDown = tr.querySelector('.prs-rd-down');
+                var btnDel = tr.querySelector('.prs-rd-del');
+                if (btnUp) btnUp.disabled = (idx === 0);
+                if (btnDown) btnDown.disabled = (idx === rows.length - 1);
+                if (btnDel) btnDel.disabled = (!isHeader && activityCount <= 1 && rows.filter(function (r) { return r.getAttribute('data-row-type') === 'activity'; }).length <= 1);
+            });
+
+            if (countBadge) {
+                countBadge.textContent = activityCount + ' kegiatan';
+            }
+        }
+
+        function createActionButtonsHtml() {
+            return '<div class="prs-rd-actions">' +
+                '<button type="button" class="prs-rd-icon-btn prs-rd-up" title="Geser ke atas"><i class="fas fa-chevron-up"></i></button>' +
+                '<button type="button" class="prs-rd-icon-btn prs-rd-down" title="Geser ke bawah"><i class="fas fa-chevron-down"></i></button>' +
+                '<button type="button" class="prs-rd-icon-btn danger prs-rd-del" title="Hapus baris"><i class="fas fa-trash-alt"></i></button>' +
+            '</div>';
+        }
+
+        function bindRowEvents(tr) {
+            var btnUp   = tr.querySelector('.prs-rd-up');
+            var btnDown = tr.querySelector('.prs-rd-down');
+            var btnDel  = tr.querySelector('.prs-rd-del');
+
+            if (btnUp) {
+                btnUp.addEventListener('click', function () {
+                    var prev = tr.previousElementSibling;
+                    if (prev) {
+                        tbody.insertBefore(tr, prev);
+                        reindexRows();
+                    }
+                });
+            }
+
+            if (btnDown) {
+                btnDown.addEventListener('click', function () {
+                    var next = tr.nextElementSibling;
+                    if (next) {
+                        tbody.insertBefore(next, tr);
+                        reindexRows();
+                    }
+                });
+            }
+
+            if (btnDel) {
+                btnDel.addEventListener('click', function () {
+                    tr.remove();
+                    reindexRows();
+                });
+            }
+
+            tr.querySelectorAll('input[type="text"]').forEach(function (inp) {
+                inp.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (inp.classList.contains('prs-rd-pengisi')) {
+                            addActivityRow({ waktu: suggestNextTime() }, true);
+                        }
+                    }
+                });
+            });
+        }
+
+        function addActivityRow(data, shouldFocus) {
+            data = data || {};
+            var tr = document.createElement('tr');
+            tr.setAttribute('data-row-type', 'activity');
+            tr.innerHTML =
+                '<td class="prs-rd-num text-center text-muted fw-semibold"></td>' +
+                '<td><input type="text" class="prs-rd-input prs-rd-waktu" value="' + escapeAttr(data.waktu || '') + '" placeholder="08.00-08.30" required></td>' +
+                '<td><input type="text" class="prs-rd-input prs-rd-kegiatan" value="' + escapeAttr(data.kegiatan || '') + '" placeholder="Nama kegiatan..." required></td>' +
+                '<td><input type="text" class="prs-rd-input prs-rd-pengisi" value="' + escapeAttr(data.pengisi || '') + '" placeholder="MC / Panitia" required></td>' +
+                '<td class="text-center">' + createActionButtonsHtml() + '</td>';
+
+            tbody.appendChild(tr);
+            bindRowEvents(tr);
+            reindexRows();
+
+            if (shouldFocus) {
+                var targetInput = (data.waktu && data.waktu.endsWith('-'))
+                    ? tr.querySelector('.prs-rd-waktu')
+                    : tr.querySelector('.prs-rd-waktu');
+                if (targetInput) {
+                    targetInput.focus();
+                    var len = targetInput.value.length;
+                    targetInput.setSelectionRange(len, len);
+                }
+            }
+        }
+
+        function addHeaderRow(data, shouldFocus) {
+            data = data || {};
+            var tr = document.createElement('tr');
+            tr.setAttribute('data-row-type', 'header');
+            tr.className = 'prs-rd-header-row';
+            tr.innerHTML =
+                '<td class="prs-rd-num text-center"></td>' +
+                '<td colspan="3">' +
+                    '<div class="d-flex align-items-center gap-2">' +
+                        '<span class="prs-rd-header-tag">SESI / HARI</span>' +
+                        '<input type="hidden" class="prs-rd-is-header" value="1">' +
+                        '<input type="text" class="prs-rd-input prs-rd-kegiatan fw-semibold" value="' + escapeAttr(data.kegiatan || '') + '" placeholder="Contoh: Hari Pertama — Sabtu, 12 Desember 2026" required>' +
+                    '</div>' +
+                '</td>' +
+                '<td class="text-center">' + createActionButtonsHtml() + '</td>';
+
+            tbody.appendChild(tr);
+            bindRowEvents(tr);
+            reindexRows();
+
+            if (shouldFocus) {
+                var inp = tr.querySelector('.prs-rd-kegiatan');
+                if (inp) inp.focus();
+            }
+        }
+
+        function isTableEffectivelyEmpty() {
+            var rows = tbody.querySelectorAll('tr');
+            if (rows.length > 1) return false;
+            if (rows.length === 0) return true;
+            var inputs = rows[0].querySelectorAll('input[type="text"]');
+            for (var i = 0; i < inputs.length; i++) {
+                if (inputs[i].value.trim() !== '') return false;
+            }
+            return true;
+        }
+
+        var parsedInitial = parseRundownInput(initialValue);
+        if (parsedInitial.length > 0) {
+            parsedInitial.forEach(function (item) {
+                if (item.is_header) {
+                    addHeaderRow(item, false);
+                } else {
+                    addActivityRow(item, false);
+                }
+            });
+        } else {
+            addActivityRow({}, false);
+        }
+
+        if (btnAddRow) {
+            btnAddRow.addEventListener('click', function () {
+                addActivityRow({ waktu: suggestNextTime() }, true);
+            });
+        }
+
+        if (btnAddHeader) {
+            btnAddHeader.addEventListener('click', function () {
+                addHeaderRow({}, true);
+            });
+        }
+
+        if (btnTogglePaste && pasteBox) {
+            btnTogglePaste.addEventListener('click', function () {
+                pasteBox.classList.toggle('d-none');
+                if (!pasteBox.classList.contains('d-none') && pasteInput) {
+                    pasteInput.focus();
+                }
+            });
+        }
+
+        if (btnCancelPaste && pasteBox) {
+            btnCancelPaste.addEventListener('click', function () {
+                pasteBox.classList.add('d-none');
+            });
+        }
+
+        if (btnApplyPaste && pasteInput) {
+            btnApplyPaste.addEventListener('click', function () {
+                var items = parseRundownInput(pasteInput.value);
+                if (!items.length) return;
+
+                if (isTableEffectivelyEmpty()) {
+                    tbody.innerHTML = '';
+                }
+
+                items.forEach(function (item) {
+                    if (item.is_header) {
+                        addHeaderRow(item, false);
+                    } else {
+                        addActivityRow(item, false);
+                    }
+                });
+
+                pasteInput.value = '';
+                if (pasteBox) pasteBox.classList.add('d-none');
+            });
+        }
+
+        if (btnFillSample) {
+            btnFillSample.addEventListener('click', function () {
+                if (isTableEffectivelyEmpty()) {
+                    tbody.innerHTML = '';
+                }
+                [
+                    { waktu: '08.00-08.30', kegiatan: 'Registrasi Peserta', pengisi: 'Panitia' },
+                    { waktu: '08.30-09.00', kegiatan: 'Pembukaan & Tilawah', pengisi: 'MC' },
+                    { waktu: '09.00-10.30', kegiatan: 'Penyampaian Materi', pengisi: 'Pemateri' }
+                ].forEach(function (item) {
+                    addActivityRow(item, false);
+                });
+            });
+        }
     }
 
     // ============================================================

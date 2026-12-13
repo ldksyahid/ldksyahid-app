@@ -60,7 +60,26 @@ class LetterController extends Controller
         }
 
         $validated = $request->validate($validationRules);
-        unset($validated['jenis_surat']);
+        unset($validated['jenis_surat'], $validated['old_berkas_lampiran']);
+
+        if ($request->hasFile('berkas_lampiran')) {
+            $file = $request->file('berkas_lampiran');
+            $path = $file->store('uploads/persuratan', 'public');
+            $validated['berkas_lampiran'] = [
+                'nama_file' => $file->getClientOriginalName(),
+                'path'      => $path,
+                'url'       => asset($path),
+            ];
+        } elseif ($request->filled('old_berkas_lampiran')) {
+            $oldAttachment = json_decode((string) $request->input('old_berkas_lampiran'), true);
+            if (is_array($oldAttachment) && !empty($oldAttachment['url'])) {
+                $validated['berkas_lampiran'] = $oldAttachment;
+            } else {
+                unset($validated['berkas_lampiran']);
+            }
+        } else {
+            unset($validated['berkas_lampiran']);
+        }
 
         $suratLog = SuratLog::create([
             'user_id'     => auth()->id(),
