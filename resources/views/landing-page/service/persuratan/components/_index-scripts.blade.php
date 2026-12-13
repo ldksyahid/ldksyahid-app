@@ -444,6 +444,11 @@
 
         if (!pickerInput || !hiddenDateInput || typeof flatpickr === 'undefined') return;
 
+        if (flatpickr.l10ns && flatpickr.l10ns.id && flatpickr.l10ns.id.weekdays) {
+            flatpickr.l10ns.id.weekdays.longhand[0] = 'Ahad';
+            flatpickr.l10ns.id.weekdays.shorthand[0] = 'Ahd';
+        }
+
         var currentMode = (hiddenDateInput.value.indexOf('to') !== -1 || hiddenDateInput.value.indexOf('s.d.') !== -1) ? 'range' : 'single';
         var fpInstance = null;
 
